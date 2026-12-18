@@ -1,7 +1,20 @@
 # Changelog
 
-**현재 버전:** 3.1.1  
-**마지막 업데이트:** 2026-10-31T10:40:43Z  
+**현재 버전:** 3.1.2  
+**마지막 업데이트:** 2026-12-18T01:25:08Z  
+
+---
+
+## [3.1.2] - 2026-12-18
+
+**PR:** #57  
+
+**버그 수정**
+- Nexus 배포를 main push 한 곳으로 제한해 태그 push 재배포 실패 제거
+
+**기타**
+- fix : release workflow cannot start on public repositories, use pull_request with a same-repository guard
+- Bump the github-actions group with 10 updates
 
 ---
 

@@ -1,14 +1,40 @@
 {
   "metadata": {
-    "lastUpdated": "2026-10-31T10:40:43Z",
-    "currentVersion": "3.1.1",
+    "lastUpdated": "2026-12-18T01:25:08Z",
+    "currentVersion": "3.1.2",
     "projectType": "spring",
-    "totalReleases": 7,
+    "totalReleases": 8,
     "projectTypes": [
       "spring"
     ]
   },
   "releases": [
+    {
+      "version": "3.1.2",
+      "project_type": "spring",
+      "project_types": [
+        "spring"
+      ],
+      "date": "2026-12-18",
+      "pr_number": 57,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **버그 수정**\n  * Nexus 배포를 main push 한 곳으로 제한해 태그 push 재배포 실패 제거\n\n* **기타**\n  * fix : release workflow cannot start on public repositories, use pull_request with a same-repository guard\n  * Bump the github-actions group with 10 updates",
+      "parsed_changes": {
+        "버그_수정": {
+          "title": "버그 수정",
+          "items": [
+            "Nexus 배포를 main push 한 곳으로 제한해 태그 push 재배포 실패 제거"
+          ]
+        },
+        "기타": {
+          "title": "기타",
+          "items": [
+            "fix : release workflow cannot start on public repositories, use pull_request with a same-repository guard",
+            "Bump the github-actions group with 10 updates"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "3.1.1",
       "project_type": "spring",
