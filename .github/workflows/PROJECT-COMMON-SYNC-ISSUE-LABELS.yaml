@@ -37,9 +37,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Sync labels from config
-        uses: crazy-max/ghaction-github-labeler@548a7c3603594ec17c819e1239f281a3b801ab4d # v6.0.0
+        uses: crazy-max/ghaction-github-labeler@092cfbf23c7572d3b5d55be3d667ede3df412e52 # v7.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          yaml-file: .github/config/issue-labels.yml
+          files: .github/config/issue-labels.yml
           # 사용자가 직접 만든 라벨은 지우지 않는다 (기본값은 목록에 없는 라벨 삭제)
           skip-delete: true

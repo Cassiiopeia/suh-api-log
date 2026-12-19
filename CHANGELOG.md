@@ -1,7 +1,20 @@
 # Changelog
 
-**현재 버전:** 3.1.3  
-**마지막 업데이트:** 2026-12-19T07:24:54Z  
+**현재 버전:** 3.1.4  
+**마지막 업데이트:** 2026-12-19T09:31:54Z  
+
+---
+
+## [3.1.4] - 2026-12-19
+
+**PR:** #63  
+
+**버그 수정**
+- rename the labeler's yaml-file input to files, which ghaction-github-labeler v7 requires
+
+**기타**
+- Bump the github-actions group with 2 updates
+- Bump the gradle-dependencies group with 3 updates
 
 ---
 
