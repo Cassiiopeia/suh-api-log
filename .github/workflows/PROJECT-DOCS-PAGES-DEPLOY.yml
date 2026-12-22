@@ -2,7 +2,8 @@
 # 문서 사이트(MkDocs Material) GitHub Pages 배포 워크플로우
 # ===================================================================
 #
-# 동작: site/mkdocs.yml 로 site/docs/ 를 빌드해 GitHub Pages 에 배포한다.
+# 동작: site/mkdocs.yml 로 site/docs/ 를 빌드하고, 맨 위 index.html 에 소개 페이지(site/landing/)를 얹어
+#       GitHub Pages 에 배포한다. 문서 첫 장은 /intro/, 나머지 문서 주소는 그대로다.
 # 트리거: main 브랜치 push 중 site/** 변경 (+ 수동 실행)
 # 사전 설정: Settings → Pages → Source 를 "GitHub Actions" 로 지정
 # 주소: https://cassiiopeia.github.io/suh-api-log/
@@ -47,6 +48,10 @@ jobs:
           pip install -r site/requirements.txt
           # --strict: 깨진 링크·없는 페이지가 있으면 배포하지 않는다
           mkdocs build --strict -f site/mkdocs.yml -d "$GITHUB_WORKSPACE/_site"
+
+      - name: 소개 페이지 빌드
+        # 문서 빌드 뒤에 맨 위 index.html, style.css, img/ 를 더한다 (문서 파일과 이름이 겹치지 않는다)
+        run: python3 site/landing/build.py "$GITHUB_WORKSPACE/_site"
 
       - name: Pages 설정
         uses: actions/configure-pages@v6
