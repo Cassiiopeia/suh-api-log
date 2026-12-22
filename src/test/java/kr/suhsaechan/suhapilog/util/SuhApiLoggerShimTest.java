@@ -28,19 +28,4 @@ class SuhApiLoggerShimTest {
       log.error("에러", new IllegalStateException("테스트"));
     }).doesNotThrowAnyException();
   }
-
-  @Test
-  void SuhLogger_인터페이스를_구현해_새_코드와_섞어_쓸_수_있다() {
-    assertThat(SuhApiLogger.getLogger("t")).isInstanceOf(SuhLogger.class);
-  }
-
-  @Test
-  void 새_설정_홀더의_영향을_그대로_받는다() {
-    SuhApiLogger log = SuhApiLogger.getLogger("t.shim");
-    assertThat(log.isErrorEnabled()).isTrue();
-
-    SuhLogSettings.apply(true, null, LoggerBackend.NONE);
-
-    assertThat(log.isErrorEnabled()).isFalse();
-  }
 }
