@@ -1,4 +1,5 @@
 # 문서 사이트 설정 — 원본은 site/docs/, 배포는 PROJECT-DOCS-PAGES-DEPLOY 워크플로우가 한다.
+# 사이트 맨 위(/)는 소개 페이지(site/landing/)가 차지하고, 문서 첫 장은 /intro/ 에 있다.
 site_name: SUH API Log
 site_description: 어노테이션 한 줄로 API 변경 이력을 Swagger UI에 자동 표시하는 Spring Boot 라이브러리
 site_url: https://cassiiopeia.github.io/suh-api-log/
@@ -38,7 +39,7 @@ theme:
     - search.highlight
 
 nav:
-  - 소개: index.md
+  - 소개: intro.md
   - 시작하기: getting-started.md
   - 사용법: usage.md
   - 설정: configuration.md
@@ -64,6 +65,10 @@ markdown_extensions:
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+# 왼쪽 위 로고는 소개 페이지(사이트 맨 위)로 돌아간다
+extra:
+  homepage: https://cassiiopeia.github.io/suh-api-log/
 
 plugins:
   - search:

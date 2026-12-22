@@ -13,9 +13,9 @@
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x%20%7C%204.x-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE.md)
 [![JitPack](https://jitpack.io/v/Cassiiopeia/suh-api-log.svg)](https://jitpack.io/#Cassiiopeia/suh-api-log)
-[![Docs](https://img.shields.io/badge/문서-GitHub_Pages-3F51B5?style=flat-square&logo=materialformkdocs&logoColor=white)](https://cassiiopeia.github.io/suh-api-log/)
+[![Docs](https://img.shields.io/badge/문서-GitHub_Pages-3F51B5?style=flat-square&logo=materialformkdocs&logoColor=white)](https://cassiiopeia.github.io/suh-api-log/intro/)
 
-[📚 문서 사이트](https://cassiiopeia.github.io/suh-api-log/) • [빠른 시작](#-빠른-시작) • [주요 기능](#-주요-기능) • [설정](#%EF%B8%8F-설정) • [CHANGELOG](CHANGELOG.md)
+[🌐 웹사이트](https://cassiiopeia.github.io/suh-api-log/) • [📚 문서](https://cassiiopeia.github.io/suh-api-log/intro/) • [빠른 시작](#-빠른-시작) • [주요 기능](#-주요-기능) • [설정](#%EF%B8%8F-설정) • [CHANGELOG](CHANGELOG.md)
 
 </div>
 

@@ -1,0 +1,101 @@
+{
+  "lang": "ko",
+  "page": "index.html",
+  "title": "SUH API Log: API 변경 이력을 어노테이션 한 줄로 Swagger UI에",
+  "description": "컨트롤러 메서드에 @ApiLog를 붙이면 Swagger UI의 API 설명에 변경 이력 표가 생기고, 이슈 번호만 적으면 GitHub 이슈 제목과 링크까지 붙는 Spring Boot 라이브러리",
+  "brand": "SUH API Log",
+  "mark": "A",
+  "accent": "#b3530b", "accent_deep": "#8f4209", "tint": "#fbe8d6", "ring": "#f6d8bd",
+  "repo_url": "https://github.com/Cassiiopeia/suh-api-log",
+  "skip": "본문으로 건너뛰기",
+  "nav_label": "페이지 안 이동", "links_label": "다른 페이지",
+  "nav": {"features": "특징", "start": "시작하기", "fit": "맞는 경우", "faq": "질문"},
+  "docs": {"label": "문서", "href": "intro/"},
+  "hero": {
+    "tag": "Spring Boot 3·4 API 변경 이력 라이브러리",
+    "h1_1": "API가 언제 왜 바뀌었는지,",
+    "h1_em": "Swagger에서",
+    "h1_3": "바로",
+    "lead": "컨트롤러 메서드에 <code>@ApiLog</code>를 붙이면 Swagger UI의 해당 API 설명에 변경 이력 표가 자동으로 생깁니다. 이슈 번호만 적으면 GitHub에서 이슈 제목을 가져와 링크와 함께 보여 줍니다. DB는 필요 없습니다.",
+    "cta": "1분 만에 붙이기", "cta_href": "#start",
+    "second": "문서 보기", "second_href": "intro/"
+  },
+  "card": {"title": "UserController.java", "lines": [
+    "{m}// 코드 위에 변경 이력을 적는다{/m}",
+    "{a}@ApiLog{/a}(date = \"2026-07-31\", author = \"서새찬\",",
+    "  issueNumber = 17, description = \"응답 필드 정리\")",
+    "{a}@ApiLog{/a}(date = \"2025-05-28\", author = \"서새찬\",",
+    "  issueNumber = 1, description = \"최초 구현\")",
+    "@GetMapping(\"/api/users\")",
+    "{a}public{/a} List<User> getUsers() { ... }"
+  ]},
+  "output": {"title": "Swagger UI", "lines": [
+    "{g}GET{/g} /api/users",
+    "{m}API 변경 이력:{/m}",
+    "2026-07-31  {y}#17{/y}  응답 필드 정리",
+    "2025-05-28  {y}#1{/y}   최초 구현"
+  ]},
+  "quote": "\"이 API 언제 왜 바뀌었지?\" 프론트엔드와 QA 팀원이 Swagger에서 바로 확인합니다.",
+  "features": {
+    "title": "코드가 곧 문서",
+    "lead": "변경 이력을 별도 문서에 손으로 적지 않습니다. 코드 위 어노테이션이 Swagger UI의 표가 됩니다.",
+    "items": [
+      {"h": "어노테이션 한 줄", "p": "날짜, 작성자, 이슈 번호, 설명을 <code>@ApiLog</code>에 적습니다. <code>@Repeatable</code>이라 여러 번 붙여 이력을 쌓습니다."},
+      {"h": "GitHub 이슈 자동 연동", "p": "이슈 번호만 적으면 GitHub에서 제목을 가져와 링크와 함께 보여 줍니다. 결과는 로컬 JSON에 캐시해 네트워크 호출을 줄입니다."},
+      {"h": "Swagger UI 통합", "p": "springdoc-openapi를 자동으로 감지해 API 설명에 변경 이력 표를 만듭니다. Spring Boot 자동 설정이라 <code>@Enable...</code> 같은 설정이 없습니다."},
+      {"h": "부팅을 막지 않음", "p": "기본값 <code>startup-mode: async</code>는 이슈 조회를 백그라운드로 돌립니다. 다음 부팅부터는 새 이슈 번호만 조회합니다."},
+      {"h": "아무것도 강제하지 않음", "p": "로깅, Spring, springdoc 모두 <code>compileOnly</code>입니다. 상위 프로젝트의 SLF4J, Log4j2 설정을 그대로 따릅니다."},
+      {"h": "모든 것이 교체 가능", "p": "<code>IssueFetcher</code>, <code>IssueRepository</code>, <code>ChangelogRenderer</code>, <code>TitleNormalizer</code>. 빈 하나만 등록하면 동작이 바뀝니다."}
+    ]
+  },
+  "start": {
+    "title": "1분 만에 붙이기",
+    "lead": "최신 버전은 <a href=\"https://github.com/Cassiiopeia/suh-api-log/releases\">Releases</a>와 <a href=\"https://jitpack.io/#Cassiiopeia/suh-api-log\">JitPack</a>에서 확인하세요. 2.x에서 올린다면 <a href=\"migration-3.0/\">3.0.0 마이그레이션</a>을 먼저 읽어 주세요.",
+    "steps": [
+      {"h": "의존성을 추가합니다", "p": "JitPack은 GitHub 태그로 바로 받습니다. <code>vx.x.x</code>는 최신 버전으로 바꿔 주세요. Swagger UI 통합을 쓰면 springdoc을 직접 선언합니다 (Boot 3은 2.x, Boot 4는 3.x).", "tabs": [
+        {"label": "Gradle", "code": "repositories {\n    mavenCentral()\n    maven { url 'https://jitpack.io' }\n}\n\ndependencies {\n    implementation 'com.github.Cassiiopeia:suh-api-log:vx.x.x'\n    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.9.1'\n}"},
+        {"label": "Maven", "code": "<repositories>\n  <repository>\n    <id>jitpack.io</id>\n    <url>https://jitpack.io</url>\n  </repository>\n</repositories>\n\n<dependency>\n  <groupId>com.github.Cassiiopeia</groupId>\n  <artifactId>suh-api-log</artifactId>\n  <version>vx.x.x</version>\n</dependency>"}
+      ]},
+      {"h": "이슈 연동을 켭니다 (선택)", "p": "이슈 URL 앞부분만 넣습니다. 넣지 않아도 변경 이력 표는 나오고, 이슈 칸만 비어 있습니다.", "tabs": [
+        {"label": "application.yml", "code": "suhapilog:\n  github:\n    base-url: \"https://github.com/{owner}/{repo}/issues/\""}
+      ]},
+      {"h": "어노테이션을 붙입니다", "p": "앱을 띄우고 <code>/swagger-ui/index.html</code>에서 해당 API를 펼치면 변경 이력 표가 보입니다.", "tabs": [
+        {"label": "Java", "code": "@ApiLog(date = \"2026-07-31\", author = \"서새찬\", issueNumber = 17, description = \"응답 필드 정리\")\n@GetMapping(\"/api/users\")\npublic List<User> getUsers() { ... }"}
+      ]}
+    ]
+  },
+  "table": {
+    "id": "fit",
+    "title": "이럴 때 맞습니다",
+    "lead": "Java 17 이상, Spring Boot 3.x 또는 4.x에서 씁니다. 두 버전 모두 같은 예제 앱을 CI에서 실제로 띄워 확인합니다.",
+    "head": ["경우", "맞는지"],
+    "rows": [
+      ["Spring Boot 3.x, 4.x와 springdoc으로 Swagger UI를 쓴다", "맞습니다", "ok"],
+      ["변경 이력을 GitHub 이슈와 연결해 관리한다", "맞습니다", "ok"],
+      ["비공개 레포 이슈 제목", "<code>IssueFetcher</code> 직접 구현", "ac"],
+      ["WebFlux 전용 springdoc", "WebMVC 기준으로만 검증", "warn"],
+      ["API 버전별 스펙 비교(diff)", "맞지 않습니다", "bad"],
+      ["Spring Boot 2.x, Java 8~16", "지원하지 않습니다", "bad"]
+    ],
+    "note": "자세한 내용은 <a href=\"intro/\">소개 문서</a>에 있습니다. 예제 앱은 <a href=\"https://github.com/Cassiiopeia/suh-api-log/tree/main/examples\">examples</a> 폴더에 있습니다."
+  },
+  "faq": {
+    "title": "자주 묻는 질문",
+    "items": [
+      {"q": "기존 로깅 설정에 영향을 주나요?", "a": "주지 않습니다. 로깅 구현체를 끌고 오지 않고, 상위 프로젝트의 SLF4J, Log4j2 설정을 그대로 따릅니다. 이 라이브러리 로그만 조정하려면 <a href=\"logging/\">로깅</a> 문서를 보세요."},
+      {"q": "GitHub 없이도 쓸 수 있나요?", "a": "네. <code>issueNumber</code>를 생략하면 이슈 칸 없이 변경 이력만 표시됩니다. <code>base-url</code>을 넣지 않으면 이슈 조회 자체를 하지 않습니다."},
+      {"q": "GitLab이나 Jira를 쓰는데요?", "a": "<code>IssueFetcher</code>를 구현하면 됩니다. <code>base-url</code>에는 그 트래커의 이슈 URL 앞부분을 넣으세요. 방법은 <a href=\"extending/\">확장하기</a>에 있습니다."},
+      {"q": "Swagger 화면에 표가 안 보여요.", "a": "springdoc을 의존성으로 직접 선언했는지(3.0.0부터 필수), 메서드가 <code>@RestController</code> 빈에 있는지 확인하세요. 나머지는 <a href=\"faq/\">FAQ 문서</a>에 있습니다."},
+      {"q": "캐시 파일은 커밋해야 하나요?", "a": "커밋하지 않아도 됩니다. 지우면 다음 부팅 때 다시 조회합니다. 보통 <code>.gitignore</code>에 <code>github-issues/</code>를 넣습니다."}
+    ]
+  },
+  "links": [
+    {"label": "문서", "href": "intro/"},
+    {"label": "소스", "href": "https://github.com/Cassiiopeia/suh-api-log"},
+    {"label": "릴리스", "href": "https://github.com/Cassiiopeia/suh-api-log/releases"},
+    {"label": "이슈", "href": "https://github.com/Cassiiopeia/suh-api-log/issues"}
+  ],
+  "back_top": "맨 위로",
+  "footnote": "MIT License. 만든 사람 @Cassiiopeia.",
+  "choose": "형식 고르기", "copy": "복사", "copied": "복사했어요.", "copy_failed": "복사하지 못했어요. 직접 선택해 주세요."
+}
