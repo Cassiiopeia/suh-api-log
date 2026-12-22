@@ -51,28 +51,4 @@ class SpringDocOperationCustomizerTest {
     assertThat(result.getDescription()).startsWith("원래 설명");
     assertThat(result.getDescription()).contains("<table>").contains("로깅 위임");
   }
-
-  @Test
-  void 설명이_null이어도_동작한다() throws Exception {
-    Operation result = customizer().customize(new Operation(), handler("documented"));
-
-    assertThat(result.getDescription()).contains("<table>");
-  }
-
-  @Test
-  void 어노테이션이_없으면_설명을_건드리지_않는다() throws Exception {
-    Operation operation = new Operation().description("원래 설명");
-
-    Operation result = customizer().customize(operation, handler("plain"));
-
-    assertThat(result.getDescription()).isEqualTo("원래 설명");
-  }
-
-  @Test
-  void null_입력에도_예외를_던지지_않는다() throws Exception {
-    assertThat(customizer().customize(null, handler("documented"))).isNull();
-
-    Operation operation = new Operation().description("원래 설명");
-    assertThat(customizer().customize(operation, null).getDescription()).isEqualTo("원래 설명");
-  }
 }

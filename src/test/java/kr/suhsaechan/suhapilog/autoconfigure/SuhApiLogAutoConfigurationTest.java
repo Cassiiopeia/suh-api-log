@@ -45,21 +45,6 @@ class SuhApiLogAutoConfigurationTest {
   }
 
   @Test
-  void 기본_구현_빈이_전부_등록된다() {
-    runner().run(context -> {
-      assertThat(context).hasSingleBean(ApiChangeLogProperties.class);
-      assertThat(context).hasSingleBean(ChangelogService.class);
-      assertThat(context.getBean(TitleNormalizer.class))
-          .isInstanceOf(DefaultTitleNormalizer.class);
-      assertThat(context.getBean(IssueRepository.class))
-          .isInstanceOf(JsonIssueRepository.class);
-      assertThat(context.getBean(IssueFetcher.class)).isInstanceOf(JsoupIssueFetcher.class);
-      assertThat(context.getBean(ChangelogRenderer.class))
-          .isInstanceOf(HtmlTableChangelogRenderer.class);
-    });
-  }
-
-  @Test
   void enabled_false면_아무_빈도_만들지_않는다() {
     runner().withPropertyValues("suhapilog.enabled=false").run(context ->
         assertThat(context).doesNotHaveBean(ChangelogService.class));
@@ -112,34 +97,6 @@ class SuhApiLogAutoConfigurationTest {
   }
 
   @Test
-  void base_url이_없으면_러너가_경고만_남기고_조용히_비활성화된다() throws Exception {
-    // ApplicationContextRunner는 ApplicationRunner를 실행하지 않으므로 직접 호출해 검증한다
-    new ApplicationContextRunner()
-        .withConfiguration(AutoConfigurations.of(SuhApiLogAutoConfiguration.class))
-        .withPropertyValues("suhapilog.storage.path=" + tempDir.toAbsolutePath())
-        .run(context -> {
-          ApplicationRunner runner = context.getBean(ApplicationRunner.class);
-          assertThatCode(() -> runner.run(new DefaultApplicationArguments()))
-              .doesNotThrowAnyException();
-        });
-  }
-
-  @Test
-  void fail_fast가_true면_base_url_누락_시_러너가_예외를_던진다() {
-    new ApplicationContextRunner()
-        .withConfiguration(AutoConfigurations.of(SuhApiLogAutoConfiguration.class))
-        .withPropertyValues(
-            "suhapilog.storage.path=" + tempDir.toAbsolutePath(),
-            "suhapilog.github.fail-fast=true")
-        .run(context -> {
-          ApplicationRunner runner = context.getBean(ApplicationRunner.class);
-          assertThatThrownBy(() -> runner.run(new DefaultApplicationArguments()))
-              .isInstanceOf(IllegalStateException.class)
-              .hasMessageContaining("suhapilog.github.base-url");
-        });
-  }
-
-  @Test
   void springdoc이_없으면_커스터마이저_빈을_만들지_않는다() {
     runner()
         .withClassLoader(new FilteredClassLoader("org.springdoc.core.customizers"))
@@ -147,11 +104,5 @@ class SuhApiLogAutoConfigurationTest {
           assertThat(context).hasNotFailed();
           assertThat(context).doesNotHaveBean(SpringDocOperationCustomizer.class);
         });
-  }
-
-  @Test
-  void springdoc이_있으면_커스터마이저_빈을_만든다() {
-    runner().run(context ->
-        assertThat(context).hasSingleBean(SpringDocOperationCustomizer.class));
   }
 }

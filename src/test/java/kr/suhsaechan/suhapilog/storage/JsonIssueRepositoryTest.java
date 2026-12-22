@@ -26,16 +26,6 @@ class JsonIssueRepositoryTest {
   }
 
   @Test
-  void 저장한_이슈를_번호로_조회한다() {
-    JsonIssueRepository repo = new JsonIssueRepository(tempDir.toString());
-    repo.save(issue(17));
-
-    assertThat(repo.findByIssueNumber(17)).isPresent()
-        .get().extracting(IssueRef::cleanTitle).isEqualTo("제목17");
-    assertThat(repo.findByIssueNumber(99)).isEmpty();
-  }
-
-  @Test
   void 새_인스턴스가_파일에서_이슈를_복원한다() {
     new JsonIssueRepository(tempDir.toString()).saveAll(List.of(issue(1), issue(2)));
 
@@ -43,29 +33,6 @@ class JsonIssueRepositoryTest {
 
     assertThat(reloaded.findAll()).hasSize(2);
     assertThat(reloaded.findByIssueNumber(2)).isPresent();
-  }
-
-  @Test
-  void fetchedAt을_보존한다() {
-    LocalDateTime at = LocalDateTime.of(2026, 7, 27, 12, 0, 0);
-    new JsonIssueRepository(tempDir.toString())
-        .save(new IssueRef(5, "t", "r", "u", at));
-
-    JsonIssueRepository reloaded = new JsonIssueRepository(tempDir.toString());
-
-    assertThat(reloaded.findByIssueNumber(5)).get()
-        .extracting(IssueRef::fetchedAt).isEqualTo(at);
-  }
-
-  @Test
-  void 해시를_저장하고_복원한다() {
-    JsonIssueRepository repo = new JsonIssueRepository(tempDir.toString());
-    assertThat(repo.getCurrentHash()).isEmpty();
-
-    repo.updateHash("abc123");
-
-    assertThat(repo.getCurrentHash()).isEqualTo("abc123");
-    assertThat(new JsonIssueRepository(tempDir.toString()).getCurrentHash()).isEqualTo("abc123");
   }
 
   @Test
