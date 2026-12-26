@@ -49,15 +49,17 @@ metadata:
   last_updated: "2026-12-19 09:31:53"
   last_updated_by: "Cassiiopeia"
   default_branch: "main"
-  deploy_branch: "develop"
+  development_branch: "develop"
+  deploy_branch: "develop"   # development_branch 의 구 이름 — 구버전 스킬용으로 같은 값 유지
   integrated_from: "projectops"
   integration_date: "2026-10-13"
   template:
     source: "projectops"
-    version: "4.48.1"
+    version: "4.211.0"
+    full_version: "4.48.1"
     mode: "full"   # 통합 범위(full/version/workflows) — 업데이트 모드 재실행 기준
     integrated_date: "2026-10-13"
-    last_update_date: "2026-10-13"
+    last_update_date: "2026-12-26"
     options:
       intent: "library"   # 프로젝트 성격(app/library/both/none/manual) — 배포 질문 유도 기준
       deploy: "none"
