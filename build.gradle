@@ -36,7 +36,7 @@ dependencies {
     compileOnly 'org.apache.logging.log4j:log4j-api'
 
     // Swagger 통합 — springdoc이 있을 때만 동작하므로 런타임 의존성으로 끌고 가지 않는다
-    compileOnly 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.10.2'
+    compileOnly 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.10.3'
 
     annotationProcessor 'org.springframework.boot:spring-boot-autoconfigure-processor'
     annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
@@ -49,7 +49,7 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'org.springframework.boot:spring-boot-autoconfigure'
     testImplementation 'org.springframework:spring-web'
-    testImplementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.10.2'
+    testImplementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.10.3'
     testImplementation 'org.apache.logging.log4j:log4j-api'
     testImplementation 'org.apache.logging.log4j:log4j-core'
     testImplementation 'org.junit.jupiter:junit-jupiter'
